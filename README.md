@@ -41,8 +41,22 @@ the harness's normalized `WebSearchSource` shape.
 ### 方式 1：从 npm（推荐使用者方式）/ From npm (for users)
 
 ```bash
-npm install dsh-web-search-searxng
+npm install @shenyeaiwork/dsh-web-search-searxng
 ```
+
+> ⚠️ **独立安装需注意 / Standalone-install gotcha**：目前 `@deepseek-ai/*` 公开的运行时包（`dsh-web`→`dsh-llm`→…）
+> 在各自 `package.json` 里**漏声明了部分内部依赖**，导致仅 `npm i 本包` 时运行时链可能断（如缺 `@deepseek-ai/dsh-timeout`）。
+> 在官方修复前，请用一条命令把运行时链补齐再运行：
+>
+> ```bash
+> npm install --legacy-peer-deps @shenyeaiwork/dsh-web-search-searxng \
+>   @deepseek-ai/cordis@4.0.1 @deepseek-ai/schemastery@3.18.1 \
+>   @deepseek-ai/dsh-web@0.0.1-rc.1 @deepseek-ai/dsh-llm@0.0.1-rc.1 \
+>   @deepseek-ai/dsh-timeout@0.0.1-rc.1 @deepseek-ai/dsh-launch-environment@0.0.1-rc.3 \
+>   @deepseek-ai/dsh-invariants@0.0.1-rc.1
+> ```
+>
+> 本插件的发布逻辑已验证通过（导入 + `apply()` 注册 provider 正常）；此注意事项只针对上游运行时。
 
 Peer 依赖（Harness 运行时）来自 npm 公开包：`@deepseek-ai/cordis`、`@deepseek-ai/dsh-web`、
 `@deepseek-ai/dsh-launch-environment`、`@deepseek-ai/dsh-invariants`。

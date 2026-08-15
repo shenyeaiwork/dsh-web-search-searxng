@@ -1,6 +1,6 @@
 {
-  "name": "dsh-web-search-searxng",
-  "description": "SearXNG-backed web search provider for the DeepSeek Harness web capability seam (ctx.web). Local, keyless metasearch for fully-local model profiles.",
+  "name": "@shenyeaiwork/dsh-web-search-searxng",
+  "description": "SearXNG-backed web search provider for the DeepSeek Harness web capability seam (ctx.web). Local, keyless metasearch for fully-local model profiles. (Independent build; an alternative implementation exists as unscoped dsh-web-search-searxng.)",
   "version": "0.1.0",
   "publishConfig": {
     "access": "public"
